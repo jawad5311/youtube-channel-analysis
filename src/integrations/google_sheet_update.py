@@ -19,6 +19,8 @@ from src.integrations.google_sheet_columns import (
     spreadsheet_id_from_url,
 )
 from src.integrations.google_sheets_auth import authorize
+from src.integrations.gohighlevel import GoHighLevelConfigError, upload_contacts
+from src.collectors.youtube_data_api import load_dotenv
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 RUNS_ROOT = PROJECT_ROOT / "runs"
@@ -129,7 +131,7 @@ def update_matching_rows(
     # refresh and target the current positions even during the cooldown.
     load_or_refresh_columns(spreadsheet_id, sheet_name, columns_path=columns_path, headers=headers)
     columns = {str(item["name"]): item for item in map_headers(headers)}
-    required = ["Business Name", "YouTube Channel Link", "Channel Category", "Subscribers", "Niche", "Country", "Issues"]
+    required = ["Business Name", "YouTube Channel Link", "Channel Category", "Subscribers", "Niche", "Country", "Issues", "Analysis Date"]
     missing = [name for name in required if name not in columns]
     if missing:
         raise ValueError(f"Missing required Google Sheet columns: {', '.join(missing)}")
@@ -142,6 +144,8 @@ def update_matching_rows(
     if not rows:
         return 0
 
+    # Capture local system time once for all rows updated by this export.
+    data["Analysis Date"] = datetime.now().strftime("%d %b, %y - %H:%M")
     updates = []
     for row_number in rows:
         for name, value in data.items():
@@ -154,7 +158,30 @@ def update_matching_rows(
     return len(rows)
 
 
+def read_matching_rows(channel_url: str, sheet_name: str, spreadsheet_id: str | None = None) -> list[tuple[int, dict[str, str]]]:
+    """Read the rows that match a channel, preserving sheet column names."""
+    spreadsheet_id = spreadsheet_id or spreadsheet_id_from_url()
+    credentials = authorize()
+    service = build("sheets", "v4", credentials=credentials, cache_discovery=False)
+    values = service.spreadsheets().values().get(
+        spreadsheetId=spreadsheet_id, range=sheet_range(sheet_name, "A:ZZ")
+    ).execute().get("values", [])
+    if not values:
+        return []
+    headers = [str(header) for header in values[0]]
+    url_index = next((index for index, header in enumerate(headers) if header == "YouTube Channel Link"), None)
+    if url_index is None:
+        raise ValueError("Missing required Google Sheet column: YouTube Channel Link")
+    wanted = sheet_channel_link(channel_url).casefold()
+    return [
+        (row_number, {header: str(row[index]) if index < len(row) else "" for index, header in enumerate(headers)})
+        for row_number, row in enumerate(values[1:], start=2)
+        if len(row) > url_index and sheet_channel_link(str(row[url_index])).casefold() == wanted
+    ]
+
+
 def main() -> int:
+    load_dotenv()
     parser = argparse.ArgumentParser(description="Update matching Google Sheet rows from a completed channel run.")
     run_source = parser.add_mutually_exclusive_group(required=True)
     run_source.add_argument("--channel", help="Find the latest completed run for this channel folder.")
@@ -176,6 +203,23 @@ def main() -> int:
         parser.exit(1, f"{exc}\n")
     write_export_status(run_dir, "updated" if count else "no_matching_rows", count)
     print(f"Updated {count} matching row(s).")
+    if count:
+        try:
+            uploaded = upload_contacts(read_matching_rows(args.channel_url, sheet_name, spreadsheet_id))
+        except GoHighLevelConfigError as exc:
+            status = {"status": "not_configured", "error": str(exc), "rows_uploaded": 0}
+            (run_dir / "gohighlevel-upload-status.json").write_text(json.dumps(status, indent=2) + "\n", encoding="utf-8")
+            print(f"GoHighLevel upload: not configured ({exc})")
+        except Exception as exc:
+            status = {"status": "failed", "error": str(exc), "rows_uploaded": 0}
+            (run_dir / "gohighlevel-upload-status.json").write_text(json.dumps(status, indent=2) + "\n", encoding="utf-8")
+            parser.exit(1, f"Google Sheet updated, but GoHighLevel upload failed: {exc}\n")
+        else:
+            status = {"status": "uploaded", "rows_uploaded": len(uploaded), "contact_ids": [item.contact_id for item in uploaded]}
+            (run_dir / "gohighlevel-upload-status.json").write_text(json.dumps(status, indent=2) + "\n", encoding="utf-8")
+            print(f"GoHighLevel upload: uploaded {len(uploaded)} contact(s).")
+    else:
+        (run_dir / "gohighlevel-upload-status.json").write_text(json.dumps({"status": "no_matching_rows", "rows_uploaded": 0}, indent=2) + "\n", encoding="utf-8")
     return 0
 
 
