@@ -70,6 +70,7 @@ completed output path before continuing.
    - no issue
    - no issues
    - no issues in
+   - no recurring issues
    - insufficient data
    - data is insufficient
 

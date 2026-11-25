@@ -45,6 +45,11 @@ Run the workflow in this order:
    row count confirms export, `no_matching_rows` means nothing was updated,
    and `failed` or a missing receipt means export is not confirmed. If network
    access is blocked, retry with the available network permission mechanism.
+   When the export updates one or more rows, the command also upserts those
+   rows into GoHighLevel when `GHL_API_TOKEN` and `GHL_LOCATION_ID` are set.
+   Verify `<run-root>/gohighlevel-upload-status.json`; `uploaded` confirms the
+   CRM write, `not_configured` means the optional connection is not enabled,
+   and `failed` means the sheet succeeded but the CRM write did not.
    Never describe collection or specialist analysis alone as a completed sheet
    update. Do not stop or ask to continue at the collection or analysis handoff.
 10. Return the final quick channel analysis and the Google Sheets update status.

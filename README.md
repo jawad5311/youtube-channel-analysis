@@ -104,3 +104,17 @@ The command uses `config/google-sheet-url.txt` and the cached tab name. Pass
 `--sheet-name "Sheet1"` to select a tab or initialize a cache for a new
 spreadsheet. Add `--force` to fetch row 1 immediately. A successful fetch
 restarts the cooldown, even if the headers are identical.
+
+## Connect GoHighLevel
+
+After a successful Google Sheet update, the exporter upserts every matching
+row into the GoHighLevel location configured by `GHL_API_TOKEN` and
+`GHL_LOCATION_ID`. Standard contact fields, tags, and company information are
+sent directly. Map any sheet-specific columns to GoHighLevel custom field IDs
+with `GHL_CUSTOM_FIELD_MAP` as a JSON object. Remaining populated columns are
+also written to a contact note by default (`GHL_UPLOAD_DETAILS_NOTE=true`).
+
+The run directory receives `gohighlevel-upload-status.json`. A missing CRM
+configuration is recorded as `not_configured`; an API failure causes the
+export command to fail after the sheet update, so the two outcomes are not
+mistaken for one another.
