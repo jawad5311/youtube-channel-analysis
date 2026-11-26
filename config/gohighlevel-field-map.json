@@ -129,8 +129,13 @@
       "name": "LinkedIn Activity",
       "type": "SINGLE_OPTIONS",
       "fieldKey": "contact.linkedin_activity"
+    },
+    "Analysis Date": {
+      "id": "ADw3uPcmIetGvYGAjSqb",
+      "name": "Channel Analysis Date",
+      "type": "DATE_TIME",
+      "fieldKey": "contact.channel_analysis_date"
     }
   },
   "tags": "Tags is converted to the GoHighLevel tags array."
 }
-
