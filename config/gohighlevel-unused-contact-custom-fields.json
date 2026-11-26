@@ -1,0 +1,161 @@
+{
+  "location_id": "tk2rJ8xtgX5exiALADzj",
+  "model": "contact",
+  "count": 22,
+  "fields": [
+    {
+      "id": "0vnVvefKuII8C374yfuG",
+      "name": "Offer",
+      "type": "TEXT",
+      "fieldKey": "contact.offer",
+      "model": "contact"
+    },
+    {
+      "id": "0zebHwBJddqeTRBDsqLF",
+      "name": "A.I. Question 2 - (Answer)",
+      "type": "TEXT",
+      "fieldKey": "contact.ai_question_2__answer",
+      "model": "contact"
+    },
+    {
+      "id": "3f2mgmTpEB8sRc350Fan",
+      "name": "How soon are you looking to get started?",
+      "type": "RADIO",
+      "fieldKey": "contact.how_soon_are_you_looking_to_get_started",
+      "model": "contact"
+    },
+    {
+      "id": "8FOn5DwYfPXOfMEAIycd",
+      "name": "Email Template Index",
+      "type": "NUMERICAL",
+      "fieldKey": "contact.email_template_index",
+      "model": "contact"
+    },
+    {
+      "id": "9q8PWc44COMFeRMrHEPr",
+      "name": "A.I. Question 1 - (Answer)",
+      "type": "TEXT",
+      "fieldKey": "contact.ai_question_1__answer",
+      "model": "contact"
+    },
+    {
+      "id": "ADw3uPcmIetGvYGAjSqb",
+      "name": "Channel Analysis Date",
+      "type": "DATE_TIME",
+      "fieldKey": "contact.channel_analysis_date",
+      "model": "contact"
+    },
+    {
+      "id": "EG015t1YngH2xCCSlvk0",
+      "name": "Services You're Interested In",
+      "type": "MULTIPLE_OPTIONS",
+      "fieldKey": "contact.services_youre_interested_in",
+      "model": "contact"
+    },
+    {
+      "id": "GQaMuPOSR3tVmp6HRn9w",
+      "name": "A.I. Question 5",
+      "type": "TEXT",
+      "fieldKey": "contact.ai_question_5",
+      "model": "contact"
+    },
+    {
+      "id": "Hl1oxyenl2xHg3NCnWN2",
+      "name": "A.I. Question 1",
+      "type": "TEXT",
+      "fieldKey": "contact.ai_question_1",
+      "model": "contact"
+    },
+    {
+      "id": "JDqfuxssD7SZIxEbhxXE",
+      "name": "A.I. Question 5 - (Answer)",
+      "type": "TEXT",
+      "fieldKey": "contact.ai_question_5__answer",
+      "model": "contact"
+    },
+    {
+      "id": "MDh5myBkWlOfSjJV9fdj",
+      "name": "Channel Team Size",
+      "type": "NUMERICAL",
+      "fieldKey": "contact.channel_team_size",
+      "model": "contact"
+    },
+    {
+      "id": "WEZWPwk1IrICRsXJPSFL",
+      "name": "A.I. Question 4",
+      "type": "TEXT",
+      "fieldKey": "contact.ai_question_4",
+      "model": "contact"
+    },
+    {
+      "id": "WIaHt5uohAlEXytl8Lk7",
+      "name": "A.I. Question 2",
+      "type": "TEXT",
+      "fieldKey": "contact.ai_question_2",
+      "model": "contact"
+    },
+    {
+      "id": "Yme2yhLy0UflptDY1ZBF",
+      "name": "LinkedIn Connection",
+      "type": "SINGLE_OPTIONS",
+      "fieldKey": "contact.linkedin_connection",
+      "model": "contact"
+    },
+    {
+      "id": "c5iKAX2YUFrRI0hpfBbW",
+      "name": "YouTube Channel Name",
+      "type": "TEXT",
+      "fieldKey": "contact.youtube_channel_name",
+      "model": "contact"
+    },
+    {
+      "id": "dAUOl09sWLakbzX7IlAQ",
+      "name": "A.I. Question 3 - (Answer)",
+      "type": "TEXT",
+      "fieldKey": "contact.ai_question_3__answer",
+      "model": "contact"
+    },
+    {
+      "id": "jkzWNofgWaaXnor19jGo",
+      "name": "Your Query",
+      "type": "LARGE_TEXT",
+      "fieldKey": "contact.your_query",
+      "model": "contact"
+    },
+    {
+      "id": "olGqXFsht5u1L3Lfzhia",
+      "name": "A.I. Question 4 - (Answer)",
+      "type": "TEXT",
+      "fieldKey": "contact.ai_question_4__answer",
+      "model": "contact"
+    },
+    {
+      "id": "qhtasUKj1Io4fHDqiL1p",
+      "name": "Logo Upload",
+      "type": "FILE_UPLOAD",
+      "fieldKey": "contact.logo_upload",
+      "model": "contact"
+    },
+    {
+      "id": "sRpCAOyKbvtWTVp5qZ3V",
+      "name": "Estimated Monthly Budget",
+      "type": "RADIO",
+      "fieldKey": "contact.estimated_monthly_budget",
+      "model": "contact"
+    },
+    {
+      "id": "wMDuyEBzvxengYo22znp",
+      "name": "A.I. Question 3",
+      "type": "TEXT",
+      "fieldKey": "contact.ai_question_3",
+      "model": "contact"
+    },
+    {
+      "id": "wRS1oLnhpO3jtaUikPue",
+      "name": "Campaign",
+      "type": "TEXT",
+      "fieldKey": "contact.campaign",
+      "model": "contact"
+    }
+  ]
+}
