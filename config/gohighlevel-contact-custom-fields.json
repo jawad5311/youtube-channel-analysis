@@ -1,0 +1,514 @@
+{
+  "retrieved_at": "2026-11-26T06:16:04.8903968Z",
+  "location_id": "tk2rJ8xtgX5exiALADzj",
+  "model": "contact",
+  "count": 41,
+  "fields": [
+    {
+      "id": "0vnVvefKuII8C374yfuG",
+      "name": "Offer",
+      "type": "TEXT",
+      "fieldKey": "contact.offer",
+      "subject": null,
+      "category": null,
+      "model": "contact",
+      "placeholder": "",
+      "picklistOptions": null
+    },
+    {
+      "id": "0zebHwBJddqeTRBDsqLF",
+      "name": "A.I. Question 2 - (Answer)",
+      "type": "TEXT",
+      "fieldKey": "contact.ai_question_2__answer",
+      "subject": null,
+      "category": null,
+      "model": "contact",
+      "placeholder": "",
+      "picklistOptions": null
+    },
+    {
+      "id": "1fOfamT5j5g05chXV4b2",
+      "name": "Lead Submitted By",
+      "type": "SINGLE_OPTIONS",
+      "fieldKey": "contact.lead_submitted_by",
+      "subject": null,
+      "category": null,
+      "model": "contact",
+      "placeholder": "",
+      "picklistOptions": [
+        "M Aryan",
+        "R Basharat",
+        "M Haseeb"
+      ]
+    },
+    {
+      "id": "3f2mgmTpEB8sRc350Fan",
+      "name": "How soon are you looking to get started?",
+      "type": "RADIO",
+      "fieldKey": "contact.how_soon_are_you_looking_to_get_started",
+      "subject": null,
+      "category": null,
+      "model": "contact",
+      "placeholder": "",
+      "picklistOptions": [
+        "Immediately / This week",
+        "In the next 2–4 weeks",
+        "Just exploring for the future"
+      ]
+    },
+    {
+      "id": "6NZBNYN0yekZ541bcbOt",
+      "name": "Title / Role",
+      "type": "TEXT",
+      "fieldKey": "contact.title__role",
+      "subject": null,
+      "category": null,
+      "model": "contact",
+      "placeholder": "Role or Designation",
+      "picklistOptions": null
+    },
+    {
+      "id": "8FOn5DwYfPXOfMEAIycd",
+      "name": "Email Template Index",
+      "type": "NUMERICAL",
+      "fieldKey": "contact.email_template_index",
+      "subject": null,
+      "category": null,
+      "model": "contact",
+      "placeholder": "Auto Generated",
+      "picklistOptions": null
+    },
+    {
+      "id": "9q8PWc44COMFeRMrHEPr",
+      "name": "A.I. Question 1 - (Answer)",
+      "type": "TEXT",
+      "fieldKey": "contact.ai_question_1__answer",
+      "subject": null,
+      "category": null,
+      "model": "contact",
+      "placeholder": "",
+      "picklistOptions": null
+    },
+    {
+      "id": "ADw3uPcmIetGvYGAjSqb",
+      "name": "Channel Analysis Date",
+      "type": "DATE_TIME",
+      "fieldKey": "contact.channel_analysis_date",
+      "subject": null,
+      "category": null,
+      "model": "contact",
+      "placeholder": "",
+      "picklistOptions": null
+    },
+    {
+      "id": "C16AepncsUo4KqxNg8m5",
+      "name": "Issues",
+      "type": "LARGE_TEXT",
+      "fieldKey": "contact.issues",
+      "subject": null,
+      "category": null,
+      "model": "contact",
+      "placeholder": "",
+      "picklistOptions": null
+    },
+    {
+      "id": "EG015t1YngH2xCCSlvk0",
+      "name": "Services You're Interested In",
+      "type": "MULTIPLE_OPTIONS",
+      "fieldKey": "contact.services_youre_interested_in",
+      "subject": null,
+      "category": null,
+      "model": "contact",
+      "placeholder": "",
+      "picklistOptions": [
+        "Channel Management",
+        "YouTube SEO",
+        "Content Strategy",
+        "Channel Audit",
+        "Project Management",
+        "Consultation",
+        "Video Editing",
+        "Shorts Editing",
+        "Not Sure / Need Guidance",
+        "Other"
+      ]
+    },
+    {
+      "id": "Fzwde0ouurGZaBEkFZlz",
+      "name": "Relevancy",
+      "type": "SINGLE_OPTIONS",
+      "fieldKey": "contact.relevancy",
+      "subject": null,
+      "category": null,
+      "model": "contact",
+      "placeholder": "",
+      "picklistOptions": [
+        "Decision Maker",
+        "Relevant",
+        "Non-Relevant"
+      ]
+    },
+    {
+      "id": "GQaMuPOSR3tVmp6HRn9w",
+      "name": "A.I. Question 5",
+      "type": "TEXT",
+      "fieldKey": "contact.ai_question_5",
+      "subject": null,
+      "category": null,
+      "model": "contact",
+      "placeholder": "",
+      "picklistOptions": null
+    },
+    {
+      "id": "Hl1oxyenl2xHg3NCnWN2",
+      "name": "A.I. Question 1",
+      "type": "TEXT",
+      "fieldKey": "contact.ai_question_1",
+      "subject": null,
+      "category": null,
+      "model": "contact",
+      "placeholder": "",
+      "picklistOptions": null
+    },
+    {
+      "id": "JDqfuxssD7SZIxEbhxXE",
+      "name": "A.I. Question 5 - (Answer)",
+      "type": "TEXT",
+      "fieldKey": "contact.ai_question_5__answer",
+      "subject": null,
+      "category": null,
+      "model": "contact",
+      "placeholder": "",
+      "picklistOptions": null
+    },
+    {
+      "id": "MDh5myBkWlOfSjJV9fdj",
+      "name": "Channel Team Size",
+      "type": "NUMERICAL",
+      "fieldKey": "contact.channel_team_size",
+      "subject": null,
+      "category": null,
+      "model": "contact",
+      "placeholder": "Team Size",
+      "picklistOptions": null
+    },
+    {
+      "id": "QOJ18YoFpgOpT7S3ra38",
+      "name": "Channel Category",
+      "type": "SINGLE_OPTIONS",
+      "fieldKey": "contact.channel_category",
+      "subject": null,
+      "category": null,
+      "model": "contact",
+      "placeholder": "",
+      "picklistOptions": [
+        "Business",
+        "Healthcare",
+        "Education",
+        "Creator"
+      ]
+    },
+    {
+      "id": "RoFZoqab4TnkEV7rkHk0",
+      "name": "Niche",
+      "type": "TEXT",
+      "fieldKey": "contact.niche",
+      "subject": null,
+      "category": null,
+      "model": "contact",
+      "placeholder": "",
+      "picklistOptions": null
+    },
+    {
+      "id": "WEZWPwk1IrICRsXJPSFL",
+      "name": "A.I. Question 4",
+      "type": "TEXT",
+      "fieldKey": "contact.ai_question_4",
+      "subject": null,
+      "category": null,
+      "model": "contact",
+      "placeholder": "",
+      "picklistOptions": null
+    },
+    {
+      "id": "WIaHt5uohAlEXytl8Lk7",
+      "name": "A.I. Question 2",
+      "type": "TEXT",
+      "fieldKey": "contact.ai_question_2",
+      "subject": null,
+      "category": null,
+      "model": "contact",
+      "placeholder": "",
+      "picklistOptions": null
+    },
+    {
+      "id": "Yme2yhLy0UflptDY1ZBF",
+      "name": "LinkedIn Connection",
+      "type": "SINGLE_OPTIONS",
+      "fieldKey": "contact.linkedin_connection",
+      "subject": null,
+      "category": null,
+      "model": "contact",
+      "placeholder": "",
+      "picklistOptions": [
+        "Pending",
+        "Withdrawn",
+        "Connected",
+        "Do not connect"
+      ]
+    },
+    {
+      "id": "aPLIz55QeKmjRM7oZ2fA",
+      "name": "eMail Source",
+      "type": "SINGLE_OPTIONS",
+      "fieldKey": "contact.email_source",
+      "subject": null,
+      "category": null,
+      "model": "contact",
+      "placeholder": "",
+      "picklistOptions": [
+        "YouTube",
+        "Socials",
+        "Website",
+        "eMail tools",
+        "Google search"
+      ]
+    },
+    {
+      "id": "aQfsbG1qRMUPH5dssSye",
+      "name": "Comments",
+      "type": "LARGE_TEXT",
+      "fieldKey": "contact.comments",
+      "subject": null,
+      "category": null,
+      "model": "contact",
+      "placeholder": "Add any additional info here",
+      "picklistOptions": null
+    },
+    {
+      "id": "c5iKAX2YUFrRI0hpfBbW",
+      "name": "YouTube Channel Name",
+      "type": "TEXT",
+      "fieldKey": "contact.youtube_channel_name",
+      "subject": null,
+      "category": null,
+      "model": "contact",
+      "placeholder": "enter your channel name",
+      "picklistOptions": null
+    },
+    {
+      "id": "dAUOl09sWLakbzX7IlAQ",
+      "name": "A.I. Question 3 - (Answer)",
+      "type": "TEXT",
+      "fieldKey": "contact.ai_question_3__answer",
+      "subject": null,
+      "category": null,
+      "model": "contact",
+      "placeholder": "",
+      "picklistOptions": null
+    },
+    {
+      "id": "hYsgY63490aWZMgS7bAW",
+      "name": "Facebook Link",
+      "type": "TEXT",
+      "fieldKey": "contact.facebook_link",
+      "subject": null,
+      "category": null,
+      "model": "contact",
+      "placeholder": "Paste Facebook link here",
+      "picklistOptions": null
+    },
+    {
+      "id": "irExQ4ezQvpz3uyvMysE",
+      "name": "Upwork Job Desc",
+      "type": "LARGE_TEXT",
+      "fieldKey": "contact.upwork_job_desc",
+      "subject": null,
+      "category": null,
+      "model": "contact",
+      "placeholder": "Paste the Upwork Job Description here",
+      "picklistOptions": null
+    },
+    {
+      "id": "jkzWNofgWaaXnor19jGo",
+      "name": "Your Query",
+      "type": "LARGE_TEXT",
+      "fieldKey": "contact.your_query",
+      "subject": null,
+      "category": null,
+      "model": "contact",
+      "placeholder": "",
+      "picklistOptions": null
+    },
+    {
+      "id": "kyHS70FnF1i9S3Kd1I05",
+      "name": "Subscribers",
+      "type": "NUMERICAL",
+      "fieldKey": "contact.subscribers",
+      "subject": null,
+      "category": null,
+      "model": "contact",
+      "placeholder": "YouTube Channel Subscribers",
+      "picklistOptions": null
+    },
+    {
+      "id": "oU2AYVkOsfx2cF8nJvc8",
+      "name": "TikTok Link",
+      "type": "TEXT",
+      "fieldKey": "contact.tiktok_link",
+      "subject": null,
+      "category": null,
+      "model": "contact",
+      "placeholder": "Paste TikTok Link here",
+      "picklistOptions": null
+    },
+    {
+      "id": "olGqXFsht5u1L3Lfzhia",
+      "name": "A.I. Question 4 - (Answer)",
+      "type": "TEXT",
+      "fieldKey": "contact.ai_question_4__answer",
+      "subject": null,
+      "category": null,
+      "model": "contact",
+      "placeholder": "",
+      "picklistOptions": null
+    },
+    {
+      "id": "qhtasUKj1Io4fHDqiL1p",
+      "name": "Logo Upload",
+      "type": "FILE_UPLOAD",
+      "fieldKey": "contact.logo_upload",
+      "subject": null,
+      "category": null,
+      "model": "contact",
+      "placeholder": "",
+      "picklistOptions": [
+        ".png",
+        ".jpeg",
+        ".jpg"
+      ]
+    },
+    {
+      "id": "sRpCAOyKbvtWTVp5qZ3V",
+      "name": "Estimated Monthly Budget",
+      "type": "RADIO",
+      "fieldKey": "contact.estimated_monthly_budget",
+      "subject": null,
+      "category": null,
+      "model": "contact",
+      "placeholder": "",
+      "picklistOptions": [
+        "$500 - $1k",
+        "$1k - $2.5k",
+        "$2.5k+"
+      ]
+    },
+    {
+      "id": "tS1K577JEzA1lSBcjaMV",
+      "name": "YouTube Channel Link",
+      "type": "TEXT",
+      "fieldKey": "contact.youtube_channel_link",
+      "subject": null,
+      "category": null,
+      "model": "contact",
+      "placeholder": "enter your channel's link",
+      "picklistOptions": null
+    },
+    {
+      "id": "wMDuyEBzvxengYo22znp",
+      "name": "A.I. Question 3",
+      "type": "TEXT",
+      "fieldKey": "contact.ai_question_3",
+      "subject": null,
+      "category": null,
+      "model": "contact",
+      "placeholder": "",
+      "picklistOptions": null
+    },
+    {
+      "id": "wRS1oLnhpO3jtaUikPue",
+      "name": "Campaign",
+      "type": "TEXT",
+      "fieldKey": "contact.campaign",
+      "subject": null,
+      "category": null,
+      "model": "contact",
+      "placeholder": "",
+      "picklistOptions": null
+    },
+    {
+      "id": "wec3YrXCnKwxcBFu1nmM",
+      "name": "Other Links",
+      "type": "LARGE_TEXT",
+      "fieldKey": "contact.other_links",
+      "subject": null,
+      "category": null,
+      "model": "contact",
+      "placeholder": "",
+      "picklistOptions": null
+    },
+    {
+      "id": "wz51BxBEoOpJvmoZQw91",
+      "name": "Instagram Link",
+      "type": "TEXT",
+      "fieldKey": "contact.instagram_link",
+      "subject": null,
+      "category": null,
+      "model": "contact",
+      "placeholder": "Paste Instagram Link here",
+      "picklistOptions": null
+    },
+    {
+      "id": "xb6evrNmSSqSi6E8eTUs",
+      "name": "Lead Type",
+      "type": "SINGLE_OPTIONS",
+      "fieldKey": "contact.lead_type",
+      "subject": null,
+      "category": null,
+      "model": "contact",
+      "placeholder": "",
+      "picklistOptions": [
+        "In-Bound",
+        "Out-Bound",
+        "Referral"
+      ]
+    },
+    {
+      "id": "xfOEXbph1MGdRL0B6ps2",
+      "name": "Lead Source",
+      "type": "TEXT",
+      "fieldKey": "contact.lead_source",
+      "subject": null,
+      "category": null,
+      "model": "contact",
+      "placeholder": "",
+      "picklistOptions": null
+    },
+    {
+      "id": "yLJyBkHILiIjaefB4uIx",
+      "name": "LinkedIn",
+      "type": "TEXT",
+      "fieldKey": "contact.linkedin",
+      "subject": null,
+      "category": null,
+      "model": "contact",
+      "placeholder": "",
+      "picklistOptions": null
+    },
+    {
+      "id": "yq0ScDzekwqYdIPW0XQy",
+      "name": "LinkedIn Activity",
+      "type": "SINGLE_OPTIONS",
+      "fieldKey": "contact.linkedin_activity",
+      "subject": null,
+      "category": null,
+      "model": "contact",
+      "placeholder": "",
+      "picklistOptions": [
+        "No Activity",
+        "Low Activity",
+        "Active"
+      ]
+    }
+  ]
+}

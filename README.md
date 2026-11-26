@@ -110,9 +110,11 @@ restarts the cooldown, even if the headers are identical.
 After a successful Google Sheet update, the exporter upserts every matching
 row into the GoHighLevel location configured by `GHL_API_TOKEN` and
 `GHL_LOCATION_ID`. Standard contact fields, tags, and company information are
-sent directly. Map any sheet-specific columns to GoHighLevel custom field IDs
-with `GHL_CUSTOM_FIELD_MAP` as a JSON object. Remaining populated columns are
-also written to a contact note by default (`GHL_UPLOAD_DETAILS_NOTE=true`).
+sent directly. The reviewed mapping in `config/gohighlevel-field-map.json` is
+loaded automatically and maps sheet headers to standard fields and verified
+custom-field IDs. Remaining populated columns are also written to a contact
+note by default (`GHL_UPLOAD_DETAILS_NOTE=true`). Set `GHL_FIELD_MAP_FILE` to
+use a different mapping file.
 
 The run directory receives `gohighlevel-upload-status.json`. A missing CRM
 configuration is recorded as `not_configured`; an API failure causes the

@@ -43,7 +43,30 @@ def _truthy(value: str | None, default: bool = False) -> bool:
     return value.strip().lower() in {"1", "true", "yes", "on"}
 
 
-def _custom_field_map() -> dict[str, str]:
+def _field_map() -> tuple[dict[str, str], dict[str, str]]:
+    map_path = Path(os.environ.get("GHL_FIELD_MAP_FILE", "config/gohighlevel-field-map.json")).expanduser()
+    if map_path.exists():
+        try:
+            document = json.loads(map_path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError) as exc:
+            raise GoHighLevelConfigError(f"GHL field map must be readable JSON: {map_path}") from exc
+        if not isinstance(document, dict):
+            raise GoHighLevelConfigError("GHL field map must be a JSON object.")
+        standard = document.get("standard_fields", {})
+        custom = document.get("custom_fields", {})
+        if not isinstance(standard, dict) or not isinstance(custom, dict):
+            raise GoHighLevelConfigError("GHL field map must contain standard_fields and custom_fields objects.")
+        custom_ids = {}
+        for column, definition in custom.items():
+            if isinstance(definition, dict):
+                field_id = definition.get("id")
+            else:
+                field_id = definition
+            if not isinstance(column, str) or not isinstance(field_id, str) or not field_id.strip():
+                raise GoHighLevelConfigError(f"Invalid custom field mapping for {column!r}.")
+            custom_ids[column] = field_id
+        return {str(k): str(v) for k, v in standard.items()}, custom_ids
+
     raw = os.environ.get("GHL_CUSTOM_FIELD_MAP", "{}").strip()
     try:
         value = json.loads(raw)
@@ -51,7 +74,7 @@ def _custom_field_map() -> dict[str, str]:
         raise GoHighLevelConfigError("GHL_CUSTOM_FIELD_MAP must be valid JSON.") from exc
     if not isinstance(value, dict) or not all(isinstance(k, str) and isinstance(v, str) for k, v in value.items()):
         raise GoHighLevelConfigError("GHL_CUSTOM_FIELD_MAP must be a JSON object of column names to field IDs.")
-    return value
+    return {}, value
 
 
 def _api_token() -> str:
@@ -92,8 +115,9 @@ def _request(method: str, url: str, token: str, location_id: str, payload: dict[
         return {}
 
 
-def _contact_payload(row: dict[str, str], custom_map: dict[str, str]) -> tuple[dict[str, Any], list[str]]:
-    payload: dict[str, Any] = {key: value for column, key in STANDARD_FIELDS.items() if (value := row.get(column, "").strip())}
+def _contact_payload(row: dict[str, str], custom_map: dict[str, str], standard_map: dict[str, str] | None = None) -> tuple[dict[str, Any], list[str]]:
+    standard_map = standard_map or STANDARD_FIELDS
+    payload: dict[str, Any] = {key: value for column, key in standard_map.items() if (value := row.get(column, "").strip())}
     if payload.get("country"):
         payload["country"] = COUNTRY_CODES.get(payload["country"], payload["country"].upper() if len(payload["country"]) == 2 else payload["country"])
     for column, key in (("City", "city"), ("State", "state"), ("Postal Code", "postalCode"), ("Address", "address1")):
@@ -105,7 +129,8 @@ def _contact_payload(row: dict[str, str], custom_map: dict[str, str]) -> tuple[d
     custom_fields = [{"id": field_id, "fieldValue": row[column].strip()} for column, field_id in custom_map.items() if row.get(column, "").strip()]
     if custom_fields:
         payload["customFields"] = custom_fields
-    unmapped = [column for column, value in row.items() if value.strip() and column not in STANDARD_FIELDS and column not in custom_map and column not in {"City", "State", "Postal Code", "Address", "Tags"}]
+    mapped_columns = set(standard_map) | set(custom_map)
+    unmapped = [column for column, value in row.items() if value.strip() and column not in mapped_columns and column not in {"City", "State", "Postal Code", "Address", "Tags"}]
     return payload, unmapped
 
 
@@ -116,10 +141,11 @@ def upload_contacts(rows: list[tuple[int, dict[str, str]]]) -> list[UploadResult
     if not token or not location_id:
         raise GoHighLevelConfigError("Set GHL_API_TOKEN (or GHL_API_TOKEN_FILE) and GHL_LOCATION_ID to enable GoHighLevel upload.")
     base_url = os.environ.get("GHL_API_BASE_URL", "https://services.leadconnectorhq.com").rstrip("/")
-    custom_map = _custom_field_map()
+    file_standard_map, custom_map = _field_map()
+    standard_map = file_standard_map or STANDARD_FIELDS
     results: list[UploadResult] = []
     for row_number, row in rows:
-        payload, unmapped = _contact_payload(row, custom_map)
+        payload, unmapped = _contact_payload(row, custom_map, standard_map)
         if not any(payload.get(field) for field in ("email", "phone", "firstName", "lastName", "companyName")):
             raise ValueError(f"Sheet row {row_number} has no usable contact identity (email, phone, name, or business name).")
         response = _request("POST", f"{base_url}/contacts/upsert", token, location_id, {**payload, "locationId": location_id})

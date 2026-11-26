@@ -1,0 +1,135 @@
+{
+  "version": 1,
+  "description": "Reviewed Google Sheet to GoHighLevel contact field mapping.",
+  "standard_fields": {
+    "First Name": "firstName",
+    "Last Name": "lastName",
+    "eMail": "email",
+    "Phone": "phone",
+    "Website": "website",
+    "Country": "country",
+    "Business Name": "companyName",
+    "Lead Source": "source",
+    "City": "city",
+    "State": "state",
+    "Postal Code": "postalCode",
+    "Address": "address1"
+  },
+  "custom_fields": {
+    "Lead Submitted By": {
+      "id": "1fOfamT5j5g05chXV4b2",
+      "name": "Lead Submitted By",
+      "type": "SINGLE_OPTIONS",
+      "fieldKey": "contact.lead_submitted_by"
+    },
+    "Title / Role": {
+      "id": "6NZBNYN0yekZ541bcbOt",
+      "name": "Title / Role",
+      "type": "TEXT",
+      "fieldKey": "contact.title__role"
+    },
+    "Issues": {
+      "id": "C16AepncsUo4KqxNg8m5",
+      "name": "Issues",
+      "type": "LARGE_TEXT",
+      "fieldKey": "contact.issues"
+    },
+    "Relevancy": {
+      "id": "Fzwde0ouurGZaBEkFZlz",
+      "name": "Relevancy",
+      "type": "SINGLE_OPTIONS",
+      "fieldKey": "contact.relevancy"
+    },
+    "Channel Category": {
+      "id": "QOJ18YoFpgOpT7S3ra38",
+      "name": "Channel Category",
+      "type": "SINGLE_OPTIONS",
+      "fieldKey": "contact.channel_category"
+    },
+    "Niche": {
+      "id": "RoFZoqab4TnkEV7rkHk0",
+      "name": "Niche",
+      "type": "TEXT",
+      "fieldKey": "contact.niche"
+    },
+    "eMail Source": {
+      "id": "aPLIz55QeKmjRM7oZ2fA",
+      "name": "eMail Source",
+      "type": "SINGLE_OPTIONS",
+      "fieldKey": "contact.email_source"
+    },
+    "Comments": {
+      "id": "aQfsbG1qRMUPH5dssSye",
+      "name": "Comments",
+      "type": "LARGE_TEXT",
+      "fieldKey": "contact.comments"
+    },
+    "Facebook Link": {
+      "id": "hYsgY63490aWZMgS7bAW",
+      "name": "Facebook Link",
+      "type": "TEXT",
+      "fieldKey": "contact.facebook_link"
+    },
+    "Upwork Job Desc": {
+      "id": "irExQ4ezQvpz3uyvMysE",
+      "name": "Upwork Job Desc",
+      "type": "LARGE_TEXT",
+      "fieldKey": "contact.upwork_job_desc"
+    },
+    "Subscribers": {
+      "id": "kyHS70FnF1i9S3Kd1I05",
+      "name": "Subscribers",
+      "type": "NUMERICAL",
+      "fieldKey": "contact.subscribers"
+    },
+    "TikTok Link": {
+      "id": "oU2AYVkOsfx2cF8nJvc8",
+      "name": "TikTok Link",
+      "type": "TEXT",
+      "fieldKey": "contact.tiktok_link"
+    },
+    "YouTube Channel Link": {
+      "id": "tS1K577JEzA1lSBcjaMV",
+      "name": "YouTube Channel Link",
+      "type": "TEXT",
+      "fieldKey": "contact.youtube_channel_link"
+    },
+    "Other Links": {
+      "id": "wec3YrXCnKwxcBFu1nmM",
+      "name": "Other Links",
+      "type": "LARGE_TEXT",
+      "fieldKey": "contact.other_links"
+    },
+    "Instagram Link": {
+      "id": "wz51BxBEoOpJvmoZQw91",
+      "name": "Instagram Link",
+      "type": "TEXT",
+      "fieldKey": "contact.instagram_link"
+    },
+    "Lead Type": {
+      "id": "xb6evrNmSSqSi6E8eTUs",
+      "name": "Lead Type",
+      "type": "SINGLE_OPTIONS",
+      "fieldKey": "contact.lead_type"
+    },
+    "Lead Source": {
+      "id": "xfOEXbph1MGdRL0B6ps2",
+      "name": "Lead Source",
+      "type": "TEXT",
+      "fieldKey": "contact.lead_source"
+    },
+    "LinkedIn": {
+      "id": "yLJyBkHILiIjaefB4uIx",
+      "name": "LinkedIn",
+      "type": "TEXT",
+      "fieldKey": "contact.linkedin"
+    },
+    "LinkedIn Activity": {
+      "id": "yq0ScDzekwqYdIPW0XQy",
+      "name": "LinkedIn Activity",
+      "type": "SINGLE_OPTIONS",
+      "fieldKey": "contact.linkedin_activity"
+    }
+  },
+  "tags": "Tags is converted to the GoHighLevel tags array."
+}
