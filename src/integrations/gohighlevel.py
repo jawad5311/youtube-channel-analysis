@@ -99,6 +99,7 @@ def _request(method: str, url: str, token: str, location_id: str, payload: dict[
         "Version": os.environ.get("GHL_API_VERSION", "v3"),
         "Content-Type": "application/json",
         "Accept": "application/json",
+        "User-Agent": os.environ.get("GHL_USER_AGENT", "Mozilla/5.0"),
     })
     # Location ID is required by the upsert endpoint and is also accepted as
     # a header by current API versions.
@@ -156,3 +157,5 @@ def upload_contacts(rows: list[tuple[int, dict[str, str]]]) -> list[UploadResult
             _request("POST", f"{base_url}/contacts/{contact_id}/notes", token, location_id, {"body": f"YouTube analysis details (sheet row {row_number}):\n{details}"})
         results.append(UploadResult(row_number, contact_id))
     return results
+
+
