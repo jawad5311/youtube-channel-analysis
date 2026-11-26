@@ -82,7 +82,7 @@
       "type": "NUMERICAL",
       "fieldKey": "contact.subscribers"
     },
-    "TikTok Link": {
+    "Tiktok Link": {
       "id": "oU2AYVkOsfx2cF8nJvc8",
       "name": "TikTok Link",
       "type": "TEXT",
@@ -133,3 +133,4 @@
   },
   "tags": "Tags is converted to the GoHighLevel tags array."
 }
+
