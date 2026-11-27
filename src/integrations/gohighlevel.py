@@ -30,11 +30,24 @@ STANDARD_FIELDS = {
     "Business Name": "companyName",
     "Lead Source": "source",
 }
-COUNTRY_CODES = {
-    "United States": "US", "UK": "GB", "United Kingdom": "GB", "Canada": "CA",
-    "Australia": "AU", "Germany": "DE", "India": "IN", "Pakistan": "PK",
-    "New Zealand": "NZ", "United Arab Emirates": "AE", "South Korea": "KR",
-}
+COUNTRY_CODES_PATH = Path("config/gohighlevel-country-codes.json")
+
+
+def _load_country_codes() -> dict[str, str]:
+    """Load the official GoHighLevel ISO alpha-2 country list."""
+    try:
+        document = json.loads(COUNTRY_CODES_PATH.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise GoHighLevelConfigError(
+            f"GoHighLevel country-code list must be readable JSON: {COUNTRY_CODES_PATH}"
+        ) from exc
+    if not isinstance(document, dict):
+        raise GoHighLevelConfigError("GoHighLevel country-code list must be a JSON object.")
+    return {str(name).strip().casefold(): str(code).strip().upper() for code, name in document.items()}
+
+
+COUNTRY_CODES = _load_country_codes()
+COUNTRY_CODES.update({"uk": "GB", "usa": "US", "united states of america": "US", "south korea": "KR"})
 
 
 def _truthy(value: str | None, default: bool = False) -> bool:
@@ -120,7 +133,8 @@ def _contact_payload(row: dict[str, str], custom_map: dict[str, str], standard_m
     standard_map = standard_map or STANDARD_FIELDS
     payload: dict[str, Any] = {key: value for column, key in standard_map.items() if (value := row.get(column, "").strip())}
     if payload.get("country"):
-        payload["country"] = COUNTRY_CODES.get(payload["country"], payload["country"].upper() if len(payload["country"]) == 2 else payload["country"])
+        country = payload["country"].strip()
+        payload["country"] = COUNTRY_CODES.get(country.casefold(), country.upper() if len(country) == 2 else country)
     for column, key in (("City", "city"), ("State", "state"), ("Postal Code", "postalCode"), ("Address", "address1")):
         if row.get(column, "").strip():
             payload[key] = row[column].strip()
