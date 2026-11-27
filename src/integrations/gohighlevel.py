@@ -131,7 +131,7 @@ def _contact_payload(row: dict[str, str], custom_map: dict[str, str], standard_m
     if custom_fields:
         payload["customFields"] = custom_fields
     mapped_columns = set(standard_map) | set(custom_map)
-    unmapped = [column for column, value in row.items() if value.strip() and column not in mapped_columns and column not in {"City", "State", "Postal Code", "Address", "Tags"}]
+    unmapped = [column for column, value in row.items() if value.strip() and column not in mapped_columns and column not in {"City", "State", "Postal Code", "Address", "Tags", "GHL Contact ID"}]
     return payload, unmapped
 
 

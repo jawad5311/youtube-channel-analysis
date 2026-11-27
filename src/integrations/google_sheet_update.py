@@ -180,6 +180,35 @@ def read_matching_rows(channel_url: str, sheet_name: str, spreadsheet_id: str | 
     ]
 
 
+def write_contact_ids(
+    sheet_name: str,
+    spreadsheet_id: str,
+    uploaded: list,
+) -> None:
+    """Write returned GoHighLevel contact IDs beside the matching rows."""
+    if not uploaded:
+        return
+    credentials = authorize()
+    service = build("sheets", "v4", credentials=credentials, cache_discovery=False)
+    values = service.spreadsheets().values().get(
+        spreadsheetId=spreadsheet_id, range=sheet_range(sheet_name, "1:1")
+    ).execute().get("values", [])
+    headers = values[0] if values else []
+    columns = {str(item["name"]): item for item in map_headers(headers)}
+    if "GHL Contact ID" not in columns:
+        raise ValueError("Missing required Google Sheet column: GHL Contact ID")
+    column = columns["GHL Contact ID"]["letter"]
+    updates = [
+        {"range": sheet_range(sheet_name, f"{column}{item.row_number}"),
+         "values": [[item.contact_id or ""]]}
+        for item in uploaded
+    ]
+    service.spreadsheets().values().batchUpdate(
+        spreadsheetId=spreadsheet_id,
+        body={"valueInputOption": "RAW", "data": updates},
+    ).execute()
+
+
 def main() -> int:
     load_dotenv()
     parser = argparse.ArgumentParser(description="Update matching Google Sheet rows from a completed channel run.")
@@ -215,6 +244,7 @@ def main() -> int:
             (run_dir / "gohighlevel-upload-status.json").write_text(json.dumps(status, indent=2) + "\n", encoding="utf-8")
             parser.exit(1, f"Google Sheet updated, but GoHighLevel upload failed: {exc}\n")
         else:
+            write_contact_ids(sheet_name, spreadsheet_id, uploaded)
             status = {"status": "uploaded", "rows_uploaded": len(uploaded), "contact_ids": [item.contact_id for item in uploaded]}
             (run_dir / "gohighlevel-upload-status.json").write_text(json.dumps(status, indent=2) + "\n", encoding="utf-8")
             print(f"GoHighLevel upload: uploaded {len(uploaded)} contact(s).")
