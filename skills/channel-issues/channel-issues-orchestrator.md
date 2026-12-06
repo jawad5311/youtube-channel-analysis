@@ -58,29 +58,31 @@ completed output path before continuing.
    - Input: <run-root>/normalized/channel-issues/data-for-community-activity-skill.json
    - Output: <run-root>/skill-outputs/channel-issues/analyze-community-activity-output.md
 
-8. Combined output
+8. Video upload frequency
+
+   - Skill: skills/channel-issues/analyze-video-upload-frequency.md
+   - Input: <run-root>/normalized/channel-issues/data-for-video-upload-frequency-skill.json
+   - Output: <run-root>/skill-outputs/channel-issues/analyze-video-upload-frequency-output.md
+
+9. Combined output
 
    Run this step only after every required or eligible subskill has a verified
    non-empty output file. Read the first non-empty line from the completed
-   specialist output files in workflow order. Include a line only when it
-   reports an actual issue that needs attention.
+   specialist output files in workflow order. Include only the first
+   non-empty line when it begins with `issue:`. This includes
+   `issue: insufficient data ...`, because insufficient data is an issue for
+   outreach and must remain visible in the Issues column.
 
-   Skip a subskill line when it reports any of the following:
+   Skip any specialist line beginning with `strength:` because it belongs in
+   the channel-strengths output.
 
-   - no issue
-   - no issues
-   - no issues in
-   - no recurring issues
-   - insufficient data
-   - data is insufficient
-
-   Treat case differences as equivalent when applying these skip rules. Keep
-   issue lines exactly as written by the subskill, preserve their workflow
-   order, and write only the retained issue lines to:
+   Treat case differences as equivalent. Keep issue lines exactly as written
+   by the subskill, preserve their workflow order, and write only the retained
+   issue lines to:
 
    <run-root>/skill-outputs/channel-issues/channel-issues-orchestrator-output.md
 
-   If every subskill reports no issue or insufficient data, write exactly:
+   If no subskill reports an issue, write exactly:
 
    `no channel issues found after analysis`
 

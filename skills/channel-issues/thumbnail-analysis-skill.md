@@ -1,6 +1,6 @@
 ---
 name: thumbnail-analysis-skill
-description: Compare channel thumbnails with the banner and with one another to identify shared branding, consistency, readability, topic alignment, and changes over time.
+description: Compare channel thumbnails with the banner and with one another to identify shared branding, consistency, readability, topic alignment, and changes over time, then return either an issue or a strength.
 ---
 
 # Thumbnail Analysis Skill
@@ -11,7 +11,7 @@ Use `banner.png` as the channel branding reference. Compare the thumbnails with 
 
 If the channel has no banner, include `no channel banner` in the output. Check the channel's collected metadata or its public channel page when `banner.png` is missing. A failed download alone does not establish that the channel has no banner. If banner availability cannot be verified, do not claim it is missing.
 
-If no video thumbnails were collected, return `no channel banner` when the absence of a banner is confirmed. Otherwise return `insufficient data to evaluate thumbnails`.
+If no video thumbnails were collected, return `issue: no channel banner` when the absence of a banner is confirmed. Otherwise return `issue: insufficient data to evaluate thumbnails`.
 
 Compare the thumbnails with one another for repeated typography, consistent graphics, a stable layout or composition pattern, recognizable logos or symbols, consistent visual hierarchy, and a coherent color palette. Check whether the thumbnails feel like one channel while still distinguishing individual videos.
 
@@ -25,16 +25,16 @@ Only report issues that appear repeatedly across the thumbnails. Ignore an issue
 
 If one or more repeated issues are found, return exactly one lowercase line in this format:
 
-`thumbnails look unprofessional, issue 1, issue 2, issue 3`
+`issue: thumbnails look unprofessional, issue 1, issue 2, issue 3`
 
 After `thumbnails look unprofessional`, include only two or three common issues found in the images, in order of impact. Every issue must be no more than three words long. Do not add headings, explanations, counts, recommendations, or punctuation other than the commas separating issues.
 
 If no repeated thumbnail issues are found, return exactly:
 
-`no issues in thumbnails`
+`strength: thumbnails look good`
 
 When a missing banner is confirmed and thumbnail issues are also found, start the line with `no channel banner, ` followed by the complete thumbnail issue line. For example:
 
-`no channel banner, thumbnails look unprofessional, weak branding, inconsistent graphics`
+`issue: no channel banner, thumbnails look unprofessional, weak branding, inconsistent graphics`
 
-When the banner is the only issue, return exactly `no channel banner`. Do not return `no issues in thumbnails` for a channel with no banner.
+When the banner is the only issue, return exactly `issue: no channel banner`. Do not return `strength: thumbnails look good` for a channel with no banner. Every output must be exactly one lowercase line beginning with either `issue:` or `strength:`.

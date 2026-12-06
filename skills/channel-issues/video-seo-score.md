@@ -1,6 +1,6 @@
 ---
 name: video-seo-score
-description: Score video titles, descriptions, and tags, then return a verdict with a summary and per-video scoring details.
+description: Score video titles, descriptions, and tags, then return either an SEO strength or issue with a summary and per-video scoring details.
 ---
 
 # Video SEO Score
@@ -35,20 +35,20 @@ Score clarity, clickability, and alignment with the description and tags.
 
 ## Final verdict
 
-If at least 80% of the videos score above 60, return exactly `no issue in video seo`. This rule takes priority over the other verdict conditions.
+If at least 80% of the videos score above 60, return exactly `strength: video seo looks good`. This rule takes priority over the other verdict conditions.
 
-- If no videos are SEO optimized, or most score below 20, return videos are not seo optimized
-- If most score from 30 through 50 and some score below 30, return videos not properly seo optimized
-- If some score above 60 and some score from 20 through 50, return some videos are not properly seo optimized
-- If some score above 60 and some score below 20, return some videos are not seo optimized
+- If no videos are SEO optimized, or most score below 20, return `issue: videos are not seo optimized`
+- If most score from 30 through 50 and some score below 30, return `issue: videos not properly seo optimized`
+- If some score above 60 and some score from 20 through 50, return `issue: some videos are not properly seo optimized`
+- If some score above 60 and some score below 20, return `issue: some videos are not seo optimized`
 
-A score above 60 counts as SEO optimized. The `no issue in video seo` result means that at least 80% of the evaluated videos are SEO optimized. A score below 20 counts as not SEO optimized. Use the most specific matching condition when more than one applies.
+A score above 60 counts as SEO optimized. The `strength: video seo looks good` result means that at least 80% of the evaluated videos are SEO optimized. A score below 20 counts as not SEO optimized. Use the most specific matching condition when more than one applies.
 
 ## Output format
 
 Write the result in this order.
 
-1. First line. Return exactly one lowercase verdict line.
+1. First line. Return exactly one lowercase verdict line beginning with `issue:` or `strength:`.
 2. After a blank line. Give a short plain-language summary explaining the main reasons for the verdict.
 3. After another blank line. Give one scoring block for every provided video, in the original input order. Each block must include:
    - Video title
@@ -64,5 +64,5 @@ The first line is the machine-readable verdict used by the quick channel analysi
 
 Do not add recommendations. Do not include a second verdict.
 
-The allowed first-line verdict `no issue in video seo` must be used when its 80% threshold is met.
+The allowed first-line verdict `strength: video seo looks good` must be used when its 80% threshold is met.
 

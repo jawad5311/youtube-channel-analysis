@@ -1,13 +1,13 @@
 ---
 name: analyze-community-activity
-description: Inspect a YouTube channel's Posts page in a browser and return one line describing community posting frequency, irregularity, or inactivity.
+description: Inspect a YouTube channel's Posts page in a browser and return one line classified as either a channel strength or an issue.
 ---
 
 # Analyze Community Activity
 
-If `posts_tab_status` is `not_visible`, return exactly `publishing no posts`. An `unknown` tab status is not evidence of a missing tab; inspect the Posts page as described below.
+If `posts_tab_status` is `not_visible`, return exactly `issue: publishing no posts`. An `unknown` tab status is not evidence of a missing tab; inspect the Posts page as described below.
 
-Use a browser to inspect the requested channel's public Posts page, then return one lowercase verdict. No headings, explanations, bullets, code fences, or trailing punctuation.
+Use a browser to inspect the requested channel's public Posts page, then return one classified lowercase result. No headings, explanations, bullets, code fences, or trailing punctuation.
 
 ## Browser collection
 
@@ -39,16 +39,16 @@ Count x for the monthly verdict as the number of unique posts published in the 3
 
 A significant gap means 14 or more consecutive days with no posts, between posts or between the latest post and observation, within the covered evaluation period. Do not infer a gap from the unobserved portion of a truncated feed.
 
-## Verdict rules, in precedence order
+## Classification rules, in precedence order
 
-1. Verified no visible channel posts: `no community tab activity`.
-2. Latest post at least one completed year ago: `no posting in community, last post x years ago`.
-3. latest post x months ago: `no posting in community, last post x months ago`.
-4. If post dates cannot be read or the collection failed: `insufficient data to evaluate community tab activity`.
-5. Significant gaps within the observed history: `irregular posting on community tab`.
-6. At least two posts in every evaluated complete week, with no significant gaps: `regular posting on community tab`.
-7. Exactly one post in each evaluated complete week, or three to five posts in the last 30 days without significant gaps: `x community posts per month, needs improvement`.
-8. Other varying patterns that do not qualify for regular or once-weekly posting: `irregular posting on community tab`.
+1. Verified no visible channel posts: `issue: no community tab activity`.
+2. Latest post at least one completed year ago: `issue: no posting in community, last post x years ago`.
+3. Latest post x months ago: `issue: no posting in community, last post x months ago`.
+4. If post dates cannot be read or the collection failed: `issue: insufficient data to evaluate community tab activity`.
+5. Significant gaps within the observed history: `issue: irregular posting on community tab`.
+6. At least two posts in every evaluated complete week, with no significant gaps: `strength: regular posting in community tab`.
+7. Exactly one post in each evaluated complete week, or three to five posts in the last 30 days without significant gaps: `issue: x community posts per month, needs improvement`.
+8. Other varying patterns that do not qualify for regular or once-weekly posting: `issue: irregular posting on community tab`.
 
 Replace x with the supported integer count. Use singular `1 month` or `1 year` when appropriate. For exact dates, count completed calendar anniversaries and clamp month-end anniversaries to the last day of that month. When only a visible rounded label such as `3 months ago` is available, use that supported age without inventing precision. Verify that it belongs to the latest post. Years take precedence over months; inactivity takes precedence over historical regularity.
 
@@ -56,12 +56,11 @@ The verdicts are the user's outreach assessment labels. Do not infer engagement,
 
 ## Output examples
 
-- Posts page inaccessible: `no activity in community`
-- Confirmed empty Posts feed: `no community tab activity`
-- Latest post x years ago: `no posting on community, last post x years ago`
-- Latest post x months ago: `no posting on community, last post x months ago`
-- around one post each week, with no significant gaps: `x community posts per month, needs improvement`
-- more than 2 or 3 posts in one week followed by two or more empty weeks: `irregular posting on community tab`
-- Two or more posts every complete week: `no issue in community posting`
+- Confirmed empty Posts feed: `issue: no community tab activity`
+- Latest post x years ago: `issue: no posting in community, last post x years ago`
+- Latest post x months ago: `issue: no posting in community, last post x months ago`
+- around one post each week, with no significant gaps: `issue: x community posts per month, needs improvement`
+- more than 2 or 3 posts in one week followed by two or more empty weeks: `issue: irregular posting on community tab`
+- Two or more posts every complete week: `strength: regular posting in community tab`
 
-Return only the applicable one-line verdict.
+Return only the applicable one-line classified result.

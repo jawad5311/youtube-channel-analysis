@@ -1,6 +1,6 @@
 ---
 name: video-description-quality
-description: Review each video description, record its issues, and return the two or three most recurring issues.
+description: Review each video description, record its issues, and return either recurring issues or a strength.
 ---
 
 # Video Description Quality
@@ -24,4 +24,4 @@ Use the issue checks in this order.
 
 After reviewing every video, count how many distinct videos have each issue. An issue is recurring when it appears in at least two videos. Rank recurring issues by their video counts, highest first; break ties using the issue-check order above. Return the two or three most recurring issues, up to three. If only one issue recurs, return that one; do not invent issues to fill the list. If no issue recurs, return exactly: no recurring issues in video descriptions. If fewer than two videos are provided, return exactly: insufficient data to evaluate recurring description issues.
 
-Return one lowercase line with the selected issues separated by comma and one space. Do not include counts, explanations, video titles, headings, recommendations, or per-video details. Keep the per-video issue records internal to the review.
+Return one lowercase line with the selected issues separated by comma and one space. When one or more issues recur, begin the line with `issue: `. If no issue recurs, return exactly `strength: video descriptions look good`. If fewer than two videos are provided, return exactly `issue: insufficient data to evaluate recurring description issues`. Do not include counts, explanations, video titles, headings, recommendations, or per-video details. Every output must begin with either `issue:` or `strength:`. Keep the per-video issue records internal to the review.

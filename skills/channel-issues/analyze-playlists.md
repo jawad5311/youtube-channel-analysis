@@ -1,19 +1,19 @@
 ---
 name: analyze-playlists
-description: Evaluate whether a YouTube channel creates and organizes public playlists and whether playlist titles and descriptions are SEO optimized.
+description: Evaluate whether a YouTube channel creates and organizes public playlists and whether playlist titles and descriptions are SEO optimized, then return either an issue or a strength.
 ---
 
 # Analyze Playlists
 
-Evaluate the supplied public playlist records and return one lowercase line. Return one or two comma-separated issue labels when applicable. Do not include headings, explanations, percentages, recommendations, or final punctuation.
+Evaluate the supplied public playlist records and return exactly one lowercase line beginning with either `issue:` or `strength:`. Return one or two comma-separated issue labels after `issue:` when applicable. Do not include headings, explanations, percentages, recommendations, or final punctuation.
 
 ## Evidence
 
-If `playlists_tab_status` is `not_visible`, return exactly `publishing no playlists`. An `unknown` tab status is not evidence of a missing tab; use the playlist records and collection status below.
+If `playlists_tab_status` is `not_visible`, return exactly `issue: publishing no playlists`. An `unknown` tab status is not evidence of a missing tab; use the playlist records and collection status below.
 
 Use the supplied custom public playlists. Each playlist record should contain its title, description, playlist URL or ID, item count, and included video titles when available.
 
-Ignore YouTube system playlists such as Uploads, Likes, and Favorites. Do not treat a channel's video count as evidence that it creates playlists. If playlist collection is incomplete or the records do not identify public custom playlists, return `insufficient data to evaluate playlists` unless verified page evidence establishes that no public playlists exist.
+Ignore YouTube system playlists such as Uploads, Likes, and Favorites. Do not treat a channel's video count as evidence that it creates playlists. If playlist collection is incomplete or the records do not identify public custom playlists, return `issue: insufficient data to evaluate playlists` unless verified page evidence establishes that no public playlists exist.
 
 ## Checks
 
@@ -27,42 +27,47 @@ Ignore YouTube system playlists such as Uploads, Likes, and Favorites. Do not tr
 
 Apply these checks in order and retain every issue that applies:
 
-- zero public custom playlists -> `creating no playlists`
-- the sum of playlist `itemCount` values is lower than `total_public_videos` -> `not organizing all content in playlists`
-- one or more playlists lack a detailed, keyword-relevant description -> `playlists are not seo optimized`
-- public playlists exist, their item-count coverage reaches total public videos, and every playlist has a detailed keyword-relevant description -> `no issues in playlists`
+- zero public custom playlists -> `issue: creating no playlists`
+- the sum of playlist `itemCount` values is lower than `total_public_videos` -> `issue: not organizing all content in playlists`
+- one or more playlists lack a detailed, keyword-relevant description -> `issue: playlists are not seo optimized`
+- public playlists exist, their item-count coverage reaches total public videos, and every playlist has a detailed keyword-relevant description -> `strength: playlists look organized with proper descriptions`
 
 When both organization and SEO issues apply, return exactly:
 
-`not organizing all content in playlists, playlists are not seo optimized`
+`issue: not organizing all content in playlists, playlists are not seo optimized`
 
-When only one issue applies, return that single label. A larger playlist item sum can result from videos appearing in multiple playlists and does not prove unique coverage, but it does not trigger the organization issue under this rule.
+When only one issue applies, return that single label after `issue:`. A larger playlist item sum can result from videos appearing in multiple playlists and does not prove unique coverage, but it does not trigger the organization issue under this rule.
 
 ## Output
 
-Return only one of these exact lines:
+Return only one of these exact lines. Every result must begin with either
+`issue:` or `strength:`.
 
 ```text
-publishing no playlists
+issue: insufficient data to evaluate playlists
 ```
 
 ```text
-creating no playlists
+issue: publishing no playlists
 ```
 
 ```text
-not organizing all content in playlists
+issue: creating no playlists
 ```
 
 ```text
-playlists are not seo optimized
+issue: not organizing all content in playlists
 ```
 
 ```text
-not organizing all content in playlists, playlists are not seo optimized
+issue: playlists are not seo optimized
 ```
 
 ```text
-no issues in playlists
+issue: not organizing all content in playlists, playlists are not seo optimized
+```
+
+```text
+strength: playlists look organized with proper descriptions
 ```
 
