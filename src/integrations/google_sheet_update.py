@@ -42,7 +42,7 @@ COUNTRIES.update({"GB": "UK", "ZA": "South Africa", "US": "United States"})
 ANALYSIS_OUTPUTS = {
     "Channel Category": Path("channel-categorization-output.md"),
     "Niche": Path("channel-niche-search-output.md"),
-    "Good Points": Path("channel-issues/channel-strengths-orchestrator-output.md"),
+    "Channel Strengths": Path("channel-issues/channel-strengths-orchestrator-output.md"),
     "Issues": Path("channel-issues/channel-issues-orchestrator-output.md"),
 }
 NO_CHANNEL_ISSUES = "no channel issues found after analysis"
@@ -109,8 +109,8 @@ def read_analysis(run_dir: Path, channel_url: str) -> dict[str, str]:
     )
     if outputs["Issues"].casefold() == NO_CHANNEL_ISSUES:
         outputs["Issues"] = ""
-    if outputs["Good Points"].casefold() == NO_CHANNEL_STRENGTHS:
-        outputs["Good Points"] = ""
+    if outputs["Channel Strengths"].casefold() == NO_CHANNEL_STRENGTHS:
+        outputs["Channel Strengths"] = ""
     country = collection.get("channel", {}).get("snippet", {}).get("country", "")
     return {
         "Business Name": collection.get("channel", {}).get("snippet", {}).get("title", ""),
@@ -143,7 +143,7 @@ def update_matching_rows(
     # refresh and target the current positions even during the cooldown.
     load_or_refresh_columns(spreadsheet_id, sheet_name, columns_path=columns_path, headers=headers)
     columns = {str(item["name"]): item for item in map_headers(headers)}
-    required = ["Business Name", "YouTube Channel Link", "Channel Category", "Subscribers", "Niche", "Country", "Good Points", "Issues", "Analysis Date"]
+    required = ["Business Name", "YouTube Channel Link", "Channel Category", "Subscribers", "Niche", "Country", "Channel Strengths", "Issues", "Analysis Date"]
     missing = [name for name in required if name not in columns]
     if missing:
         raise ValueError(f"Missing required Google Sheet columns: {', '.join(missing)}")

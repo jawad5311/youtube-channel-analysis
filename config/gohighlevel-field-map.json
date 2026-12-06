@@ -34,6 +34,12 @@
       "type": "LARGE_TEXT",
       "fieldKey": "contact.issues"
     },
+    "Channel Strengths": {
+      "id": "{{contact.channel_strengths}}",
+      "name": "Channel Strengths",
+      "type": "LARGE_TEXT",
+      "fieldKey": "contact.channel_strengths"
+    },
     "Relevancy": {
       "id": "Fzwde0ouurGZaBEkFZlz",
       "name": "Relevancy",
