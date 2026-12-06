@@ -26,9 +26,13 @@ Run the workflow in this order:
    - Skill: `skills/channel-issues/channel-issues-orchestrator.md`
    The channel-issues orchestrator manages the input paths, skill instruction
    paths, and output paths for all channel-issues sub-skills.
-7. Wait for every configured skill to complete and write its output.
-8. Read the completed category, niche, and channel-issues outputs.
-9. Export the completed analysis to the configured Google Sheet before returning
+7. Run the channel-strengths orchestrator using:
+   - Skill: `skills/channel-issues/channel-strengths-orchestrator.md`
+   It reads the completed channel-issues specialist outputs and writes the
+   combined strengths to `skill-outputs/channel-issues/channel-strengths-orchestrator-output.md`.
+8. Wait for every configured skill to complete and write its output.
+9. Read the completed category, niche, channel-issues, and channel-strengths outputs.
+10. Export the completed analysis to the configured Google Sheet before returning
    the final result. From the project root, run the following with the working
    Python interpreter, substituting the exact run root returned in step 3 and
    the canonical channel URL. Use the spreadsheet configured in
@@ -52,7 +56,7 @@ Run the workflow in this order:
    and `failed` means the sheet succeeded but the CRM write did not.
    Never describe collection or specialist analysis alone as a completed sheet
    update. Do not stop or ask to continue at the collection or analysis handoff.
-10. Return the final quick channel analysis and the Google Sheets update status.
+11. Return the final quick channel analysis and the Google Sheets update status.
 
 Do not continue to the next step when the previous step fails or has missing required output.
 After step 3, begin a separate skill-execution phase using the returned

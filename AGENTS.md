@@ -25,7 +25,9 @@ When the user asks to run the quick channel analysis skill or analyze a YouTube 
        - Thumbnails: `skills/channel-issues/thumbnail-analysis-skill.md` -> `<run-root>/skill-outputs/channel-issues/thumbnail-analysis-skill-output.md`
        - Playlists: `skills/channel-issues/analyze-playlists.md` -> `<run-root>/skill-outputs/channel-issues/analyze-playlists-output.md`
        - Community: `skills/channel-issues/analyze-community-activity.md` -> `<run-root>/skill-outputs/channel-issues/analyze-community-activity-output.md`
+      - Video upload frequency: `skills/channel-issues/analyze-video-upload-frequency.md` -> `<run-root>/skill-outputs/channel-issues/analyze-video-upload-frequency-output.md`
        - Combine issues in `skills/channel-issues/channel-issues-orchestrator.md` -> `<run-root>/skill-outputs/channel-issues/channel-issues-orchestrator-output.md`
+      - Combine strengths in `skills/channel-issues/channel-strengths-orchestrator.md` -> `<run-root>/skill-outputs/channel-issues/channel-strengths-orchestrator-output.md`
      - For each skill executed, output status line: `skill status: <skill name> - executed successfully`
    - **Step 3: Google Sheets Update**:
      Run:

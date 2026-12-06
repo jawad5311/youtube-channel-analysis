@@ -89,6 +89,15 @@
       "order": 9
     },
     {
+      "name": "analyze-video-upload-frequency",
+      "group": "channel-issues",
+      "instructions": "skills/channel-issues/analyze-video-upload-frequency.md",
+      "input": "normalized/channel-issues/data-for-video-upload-frequency-skill.json",
+      "output": "skill-outputs/channel-issues/analyze-video-upload-frequency-output.md",
+      "required": false,
+      "order": 10
+    },
+    {
       "name": "channel-issues-orchestrator",
       "group": "channel-issues",
       "instructions": "skills/channel-issues/channel-issues-orchestrator.md",
@@ -96,6 +105,15 @@
       "output": "skill-outputs/channel-issues/channel-issues-orchestrator-output.md",
       "required": false,
       "order": 11
+    },
+    {
+      "name": "channel-strengths-orchestrator",
+      "group": "channel-issues",
+      "instructions": "skills/channel-issues/channel-strengths-orchestrator.md",
+      "input": "normalized/channel-issues/data-for-channel-issues-skill.json",
+      "output": "skill-outputs/channel-issues/channel-strengths-orchestrator-output.md",
+      "required": false,
+      "order": 12
     }
   ],
   "validation": {

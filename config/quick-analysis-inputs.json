@@ -96,6 +96,10 @@
       ]
     },
     "analyze-community-activity": {},
-    "channel-issues-orchestrator": {}
+    "analyze-video-upload-frequency": {
+      "max_age_months": 3
+    },
+    "channel-issues-orchestrator": {},
+    "channel-strengths-orchestrator": {}
   }
 }

@@ -350,6 +350,34 @@ def build_channel_categorization_data(
     return build_skill_data(channel_data, recent_videos, config)
 
 
+def build_video_upload_frequency_data(
+    recent_videos: list[dict[str, Any]], config: dict[str, Any]
+) -> dict[str, Any]:
+    """Prepare only recent Videos-tab publication dates and adjacent gaps."""
+    max_age_months = config.get("max_age_months", 3)
+    if type(max_age_months) is not int or max_age_months <= 0:
+        raise ValueError("max_age_months must be a positive integer.")
+    cutoff = datetime.now(timezone.utc) - timedelta(days=max_age_months * 30.4375)
+    dates = []
+    for video in recent_videos:
+        published = video.get("snippet", {}).get("publishedAt")
+        try:
+            timestamp = datetime.fromisoformat(published.replace("Z", "+00:00"))
+        except (AttributeError, TypeError, ValueError):
+            continue
+        if timestamp >= cutoff:
+            dates.append(timestamp)
+    dates.sort(reverse=True)
+    date_values = [timestamp.date().isoformat() for timestamp in dates]
+    gaps = [round((dates[index - 1] - dates[index]).total_seconds() / 86400)
+            for index in range(1, len(dates))]
+    return {
+        "publishing_dates": date_values,
+        "gap_days": gaps,
+        "months_analyzed": max_age_months,
+    }
+
+
 def prepare_skill_inputs(
     run_dir: Path,
     channel_data: dict[str, Any],
@@ -396,6 +424,8 @@ def prepare_skill_inputs(
                 clean_selection = selection
                 data = (build_performance_skill_data(channel_data, recent_videos, clean_selection, collected)
                         if skill == "performance-analysis-skill" else
+                        build_video_upload_frequency_data(recent_videos, clean_selection)
+                        if skill == "analyze-video-upload-frequency" else
                         build_skill_data(channel_data, recent_videos, clean_selection, collected))
                 prepared.append((skill, child_path, data))
         elif section == "channel_issues" and rule:

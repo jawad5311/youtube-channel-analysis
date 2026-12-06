@@ -3,7 +3,12 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from src.analysis.skill_inputs import build_channel_categorization_data, build_skill_data, prepare_skill_inputs
+from src.analysis.skill_inputs import (
+    build_channel_categorization_data,
+    build_skill_data,
+    build_video_upload_frequency_data,
+    prepare_skill_inputs,
+)
 
 
 class SkillInputsTests(unittest.TestCase):
@@ -95,6 +100,18 @@ class SkillInputsTests(unittest.TestCase):
         self.assertEqual(data["shorts"][0]["publishedAt"], "Tue - 10 - Nov - 26")
         self.assertGreaterEqual(data["shorts_gap"][0], 4)
         self.assertEqual(data["latest_short_published"], data["first_short_published"])
+
+    def test_video_upload_frequency_uses_date_only_values(self):
+        data = build_video_upload_frequency_data(
+            [
+                {"snippet": {"publishedAt": "2026-11-12T10:58:45Z"}},
+                {"snippet": {"publishedAt": "2026-10-30T09:29:14Z"}},
+            ],
+            {"max_age_months": 3},
+        )
+
+        self.assertEqual(data["publishing_dates"], ["2026-11-12", "2026-10-30"])
+        self.assertEqual(data["gap_days"], [13])
 
 
 if __name__ == "__main__":
