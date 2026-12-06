@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+from datetime import datetime, timezone
 import os
 from dataclasses import dataclass
 from pathlib import Path
@@ -141,7 +142,17 @@ def _contact_payload(row: dict[str, str], custom_map: dict[str, str], standard_m
     tags = [tag.strip() for tag in row.get("Tags", "").replace(";", ",").split(",") if tag.strip()]
     if tags:
         payload["tags"] = tags
-    custom_fields = [{"id": field_id, "fieldValue": row[column].strip()} for column, field_id in custom_map.items() if row.get(column, "").strip()]
+    custom_fields = []
+    for column, field_id in custom_map.items():
+        value = row.get(column, "").strip()
+        if not value:
+            continue
+        if column == "Analysis Date":
+            try:
+                value = datetime.strptime(value, "%d %b, %y - %H:%M").replace(tzinfo=timezone.utc).isoformat().replace("+00:00", "Z")
+            except ValueError:
+                pass
+        custom_fields.append({"id": field_id, "fieldValue": value})
     if custom_fields:
         payload["customFields"] = custom_fields
     mapped_columns = set(standard_map) | set(custom_map)

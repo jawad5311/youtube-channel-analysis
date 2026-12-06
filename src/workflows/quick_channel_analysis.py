@@ -21,6 +21,7 @@ def analyze_collected_run(run_dir: Path) -> Path:
     category_path = output_dir / "channel-categorization-output.md"
     niche_path = output_dir / "channel-niche-search-output.md"
     channel_issues_path = output_dir / "channel-issues" / "channel-issues-orchestrator-output.md"
+    channel_strengths_path = output_dir / "channel-issues" / "channel-strengths-orchestrator-output.md"
     analysis = analyze_quick_channel(collection)
     pending = []
     if category_path.exists() and category_path.read_text(encoding="utf-8").strip():
@@ -35,6 +36,10 @@ def analyze_collected_run(run_dir: Path) -> Path:
         analysis["channel_issues"] = [line.strip() for line in channel_issues_path.read_text(encoding="utf-8").splitlines() if line.strip()]
     else:
         pending.append("channel-issues-orchestrator")
+    if channel_strengths_path.exists() and channel_strengths_path.read_text(encoding="utf-8").strip():
+        analysis["channel_strengths"] = [line.strip() for line in channel_strengths_path.read_text(encoding="utf-8").splitlines() if line.strip()]
+    else:
+        pending.append("channel-strengths-orchestrator")
     if pending:
         analysis["pending_skill_outputs"] = pending
     json_path = run_dir / "analysis" / "quick-channel-analysis.json"

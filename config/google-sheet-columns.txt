@@ -1,0 +1,31 @@
+First Name
+Last Name
+eMail
+Additional eMails
+eMail Source
+Phone
+Relevancy
+Title / Role
+Business Name
+YouTube Channel Link
+Channel Category
+Lead Source
+Subscribers
+Niche
+Website
+Country
+LinkedIn
+LinkedIn Activity
+Lead Type
+Upwork Job Desc
+Good Points
+Issues
+Facebook Link
+Instagram Link
+Tiktok Link
+Other Links
+Lead Submitted By
+Tags
+GHL Contact ID
+Analysis Date
+Comments

@@ -14,7 +14,7 @@ class SheetTimestampTests(unittest.TestCase):
     @patch("src.integrations.google_sheet_update.read_analysis")
     def test_matching_row_receives_local_export_time(self, read_analysis, authorize, build, refresh, clock):
         clock.now.return_value = datetime(2026, 11, 20, 14, 35, 12)
-        headers = ["Business Name", "YouTube Channel Link", "Channel Category", "Subscribers", "Niche", "Country", "Issues", "Analysis Date"]
+        headers = ["Business Name", "YouTube Channel Link", "Channel Category", "Subscribers", "Niche", "Country", "Good Points", "Issues", "Analysis Date"]
         read_analysis.return_value = {"Business Name": "Example"}
         service = MagicMock()
         build.return_value = service
@@ -25,7 +25,7 @@ class SheetTimestampTests(unittest.TestCase):
 
         self.assertEqual(count, 1)
         data = values.batchUpdate.call_args.kwargs["body"]["data"]
-        self.assertIn({"range": "'Sheet1'!H2", "values": [["20 Nov, 26 - 14:35"]]}, data)
+        self.assertIn({"range": "'Sheet1'!I2", "values": [["20 Nov, 26 - 14:35"]]}, data)
         clock.now.assert_called_once_with()
 
 
